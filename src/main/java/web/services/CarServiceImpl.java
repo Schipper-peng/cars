@@ -17,11 +17,9 @@ public class CarServiceImpl implements CarService {
     );
     @Override
     public List<Car> getCars(int count) {
-        if (count <= 0) return List.of();
-        if (count >= cars.size()) return cars;
 
         return cars.stream()
-                .limit(count)
+                .limit(Math.max(0, count))
                 .collect(Collectors.toList());
     }
 
